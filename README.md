@@ -115,6 +115,8 @@ DDL находится в `src/sam_terminal/schema.yql` и продублиро�
 
 ## Полный рабочий сценарий
 
+Пошаговая инструкция для ручной проверки — в [`DEMO.md`](DEMO.md).
+
 1. Пользователь открывает публичный URL API Gateway.
 2. Если cookie нет, backend создаёт анонимную сессию (`POST /api/session`,
    ответ 201, HttpOnly cookie).

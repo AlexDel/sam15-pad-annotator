@@ -1,0 +1,5 @@
+campaign	session_id	page_id	position	text_id	kind	repeat_of	p	a	d	submitted_at	excluded	reasons	repeat_flag
+pilot	abc123def456789012345678	page_0001_pilot	0	pilot_001	real		7	5	6	2026-12-10T08:17:05+00:00	False		False
+pilot	abc123def456789012345678	page_0001_pilot	1	pilot_002	real		4	3	5	2026-12-10T08:17:05+00:00	False		False
+pilot	abc123def456789012345678	page_0001_pilot	2	pilot_005	real		6	6	4	2026-12-10T08:17:05+00:00	False		False
+pilot	abc123def456789012345678	page_0001_pilot	3	pilot_007	real		2	2	3	2026-12-10T08:17:05+00:00	False		False

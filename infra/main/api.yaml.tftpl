@@ -1,0 +1,98 @@
+openapi: "3.0.0"
+info:
+  title: "SAM15 annotation terminal (${campaign})"
+  version: "1.0.0"
+
+x-yc-apigateway:
+  service_account_id: ${service_account_id}
+  rateLimit:
+    allRequests:
+      rps: 10
+
+paths:
+  /api/session:
+    get:
+      operationId: getSession
+      responses:
+        "200":
+          description: Current session state
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        tag: "$latest"
+    post:
+      operationId: createSession
+      responses:
+        "201":
+          description: Session created
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        tag: "$latest"
+
+  /api/pages:
+    post:
+      operationId: nextPage
+      responses:
+        "200":
+          description: Next page of texts or finished flag
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        tag: "$latest"
+
+  /api/pages/{page_id}/submit:
+    post:
+      operationId: submitPage
+      parameters:
+        - name: page_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Submission result
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        tag: "$latest"
+
+  /api/health:
+    get:
+      operationId: health
+      responses:
+        "200":
+          description: Service health
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${function_id}
+        tag: "$latest"
+
+  /:
+    get:
+      operationId: siteIndex
+      responses:
+        "200":
+          description: Terminal client index page
+      x-yc-apigateway-integration:
+        type: object_storage
+        bucket: ${bucket_name}
+        object: index.html
+
+  /{file+}:
+    get:
+      operationId: siteObject
+      parameters:
+        - name: file
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Static client object
+      x-yc-apigateway-integration:
+        type: object_storage
+        bucket: ${bucket_name}
+        object: '{file}'

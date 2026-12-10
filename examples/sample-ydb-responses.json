@@ -1,0 +1,44 @@
+[
+  {
+    "page_id": "page_0001_pilot",
+    "position": 0,
+    "campaign": "pilot",
+    "token_hash": "a1b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef123456",
+    "text_id": "pilot_001",
+    "kind": "real",
+    "p": 7,
+    "a": 5,
+    "d": 6,
+    "submitted_at": "2026-12-10T08:17:05.000000Z",
+    "excluded": false,
+    "reasons": ""
+  },
+  {
+    "page_id": "page_0001_pilot",
+    "position": 4,
+    "campaign": "pilot",
+    "token_hash": "a1b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef123456",
+    "text_id": "gold_002",
+    "kind": "golden",
+    "p": 3,
+    "a": 2,
+    "d": 4,
+    "submitted_at": "2026-12-10T08:17:05.000000Z",
+    "excluded": false,
+    "reasons": ""
+  },
+  {
+    "page_id": "page_0002_pilot",
+    "position": 0,
+    "campaign": "pilot",
+    "token_hash": "b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef123456a1",
+    "text_id": "pilot_003",
+    "kind": "real",
+    "p": 9,
+    "a": 8,
+    "d": 9,
+    "submitted_at": "2026-12-10T09:06:10.000000Z",
+    "excluded": true,
+    "reasons": "speed<90s"
+  }
+]

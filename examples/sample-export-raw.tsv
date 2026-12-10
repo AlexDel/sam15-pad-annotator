@@ -1,0 +1,11 @@
+campaign	session_id	page_id	position	text_id	kind	repeat_of	p	a	d	submitted_at	excluded	reasons	repeat_flag
+pilot	abc123def456789012345678	page_0001_pilot	0	pilot_001	real		7	5	6	2026-12-10T08:17:05+00:00	False		False
+pilot	abc123def456789012345678	page_0001_pilot	1	pilot_002	real		4	3	5	2026-12-10T08:17:05+00:00	False		False
+pilot	abc123def456789012345678	page_0001_pilot	2	pilot_005	real		6	6	4	2026-12-10T08:17:05+00:00	False		False
+pilot	abc123def456789012345678	page_0001_pilot	3	pilot_007	real		2	2	3	2026-12-10T08:17:05+00:00	False		False
+pilot	abc123def456789012345678	page_0001_pilot	4	gold_002	golden		3	2	4	2026-12-10T08:17:05+00:00	False		False
+pilot	bad999def456789012345678	page_0002_pilot	0	pilot_003	real		9	8	9	2026-12-10T09:06:10+00:00	True	speed<90s	False
+pilot	bad999def456789012345678	page_0002_pilot	1	pilot_008	real		1	1	1	2026-12-10T09:06:10+00:00	True	speed<90s	False
+pilot	bad999def456789012345678	page_0002_pilot	2	pilot_011	real		5	5	5	2026-12-10T09:06:10+00:00	True	speed<90s	False
+pilot	bad999def456789012345678	page_0002_pilot	3	pilot_014	real		7	6	7	2026-12-10T09:06:10+00:00	True	speed<90s	False
+pilot	bad999def456789012345678	page_0002_pilot	4	gold_005	golden		8	8	8	2026-12-10T09:06:10+00:00	True	golden_miss	False

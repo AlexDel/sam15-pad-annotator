@@ -1,0 +1,34 @@
+[
+  {
+    "page_id": "page_0001_pilot",
+    "campaign": "pilot",
+    "token_hash": "a1b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef123456",
+    "status": "submitted",
+    "issued_at": "2026-12-10T08:15:30.000000Z",
+    "expires_at": "2026-12-11T08:15:30.000000Z",
+    "submitted_at": "2026-12-10T08:17:05.000000Z",
+    "ratings_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "quality_speed": false,
+    "quality_golden_miss": false,
+    "quality_exclude_page": false,
+    "quality_exclude_session": false,
+    "quality_recent_misses": "0",
+    "quality_reasons": ""
+  },
+  {
+    "page_id": "page_0002_pilot",
+    "campaign": "pilot",
+    "token_hash": "b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef123456a1",
+    "status": "submitted",
+    "issued_at": "2026-12-10T09:05:12.000000Z",
+    "expires_at": "2026-12-11T09:05:12.000000Z",
+    "submitted_at": "2026-12-10T09:06:10.000000Z",
+    "ratings_hash": "deadbeef1234567890abcdef1234567890abcdef1234567890abcdef12345678",
+    "quality_speed": true,
+    "quality_golden_miss": true,
+    "quality_exclude_page": true,
+    "quality_exclude_session": true,
+    "quality_recent_misses": "2",
+    "quality_reasons": "speed<90s;golden_miss;golden_2_of_5"
+  }
+]

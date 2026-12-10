@@ -1,0 +1,6 @@
+CREATE TABLE sessions (campaign Utf8, token_hash Utf8, created_at Timestamp, last_seen Timestamp, pages_submitted Uint32, status Utf8, recent_misses Utf8, PRIMARY KEY(campaign, token_hash));
+CREATE TABLE texts (campaign Utf8, text_id Utf8, text Utf8, kind Utf8, quintile Utf8, golden_rule Utf8, active Bool, PRIMARY KEY(campaign, text_id));
+CREATE TABLE pages (page_id Utf8, campaign Utf8, token_hash Utf8, status Utf8, issued_at Timestamp, expires_at Timestamp, submitted_at Timestamp, ratings_hash Utf8, quality_speed Bool, quality_golden_miss Bool, quality_exclude_page Bool, quality_exclude_session Bool, quality_recent_misses Utf8, quality_reasons Utf8, PRIMARY KEY(page_id));
+CREATE TABLE page_items (page_id Utf8, position Uint32, text_id Utf8, kind Utf8, repeat_of Utf8, PRIMARY KEY(page_id, position));
+CREATE TABLE responses (page_id Utf8, position Uint32, campaign Utf8, token_hash Utf8, text_id Utf8, kind Utf8, p Int32, a Int32, d Int32, submitted_at Timestamp, excluded Bool, reasons Utf8, PRIMARY KEY(page_id, position));
+CREATE TABLE quality_events (campaign Utf8, token_hash Utf8, page_id Utf8, reason Utf8, created_at Timestamp, PRIMARY KEY(campaign, token_hash, page_id, reason));

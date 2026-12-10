@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>Оценка эмоционального состояния</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="consent" class="page-shell">
+    <section class="consent-card" aria-labelledby="consent-title">
+      <p class="eyebrow">Анонимное исследование</p>
+      <h1 id="consent-title">Оценка эмоционального состояния</h1>
+      <p>Прочитайте истории и оцените, какое эмоциональное состояние они вызвали <strong>лично у вас</strong> — не какая эмоция описана в тексте, а что почувствовали вы как читатель.</p>
+      <h2>Что нужно делать</h2>
+      <p>Для каждой истории заполните три шкалы с фигурками. В каждой выберите фигурку или точку между фигурками — всего 9 позиций:</p>
+      <ul class="instructions">
+        <li><strong>Удовольствие</strong>: 1 — крайне неприятно, 5 — нейтрально, 9 — крайне приятно.</li>
+        <li><strong>Возбуждение</strong>: 1 — полное спокойствие, 5 — умеренно, 9 — сильнейшее возбуждение.</li>
+        <li><strong>Доминирование</strong>: 1 — беспомощность и подчинённость, 5 — нейтрально, 9 — полный контроль и влиятельность.</li>
+      </ul>
+      <p><strong>Правильных ответов нет</strong> — интересна именно ваша реакция. Отвечайте про себя, а не про «людей вообще». Иногда встречаются задания-проверки с очевидным ответом или прямым указанием — будьте внимательны.</p>
+      <p>Истории написаны обычными людьми и могут содержать грубую лексику и тяжёлые ситуации.</p>
+      <p class="privacy-note">Участие анонимно. Незавершённые ответы сохраняются только в этой вкладке браузера до отправки страницы.</p>
+      <form id="consent-form">
+        <label class="consent-check" for="adult-consent">
+          <input id="adult-consent" type="checkbox" required>
+          <span>Мне есть 18 лет, и я согласен(на) участвовать в исследовании</span>
+        </label>
+        <p id="consent-error" class="error" role="alert" hidden></p>
+        <button id="consent-submit" class="primary-button" type="submit">Начать</button>
+      </form>
+    </section>
+  </main>
+
+  <main id="task" class="page-shell" hidden>
+    <header class="task-header">
+      <div>
+        <p class="eyebrow">Оценка историй</p>
+        <h1>Ваша реакция на тексты</h1>
+      </div>
+      <div class="progress-block">
+        <label for="progress">Отправлено страниц</label>
+        <div class="progress-line">
+          <progress id="progress" max="8" value="0">0 / 8</progress>
+          <output id="progress-text" for="progress">0 / 8</output>
+        </div>
+      </div>
+    </header>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p class="task-reminder">Оценивайте своё состояние после чтения, а не эмоции персонажей. Все 15 позиций на странице обязательны.</p>
+
+    <form id="ratings-form" novalidate>
+      <div id="stories"></div>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <button id="next-page" class="primary-button" type="submit">Отправить и перейти к следующей странице</button>
+    </form>
+
+    <section id="final-state" class="terminal-card" aria-labelledby="final-title" tabindex="-1" hidden>
+      <h2 id="final-title"></h2>
+      <p id="final-message"></p>
+      <button id="retry" class="primary-button" type="button" hidden>Повторить</button>
+    </section>
+  </main>
+</body>
+</html>

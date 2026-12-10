@@ -24,6 +24,7 @@ import ydb
 
 QUERIES = {
     "last_sessions": """
+        DECLARE $campaign AS Utf8;
         SELECT campaign, token_hash, created_at, last_seen,
                pages_submitted, status, recent_misses
         FROM sessions
@@ -32,6 +33,7 @@ QUERIES = {
         LIMIT 5;
     """,
     "last_pages": """
+        DECLARE $campaign AS Utf8;
         SELECT page_id, campaign, token_hash, status,
                issued_at, expires_at, submitted_at,
                quality_speed, quality_golden_miss,
@@ -43,6 +45,7 @@ QUERIES = {
         LIMIT 10;
     """,
     "last_responses": """
+        DECLARE $campaign AS Utf8;
         SELECT page_id, position, campaign, token_hash, text_id, kind,
                p, a, d, submitted_at, excluded, reasons
         FROM responses
@@ -51,6 +54,7 @@ QUERIES = {
         LIMIT 20;
     """,
     "quality_summary": """
+        DECLARE $campaign AS Utf8;
         SELECT quality_speed, quality_golden_miss, quality_exclude_page,
                quality_exclude_session, COUNT(*) AS cnt
         FROM pages
@@ -59,6 +63,7 @@ QUERIES = {
                  quality_exclude_page, quality_exclude_session;
     """,
     "counts": """
+        DECLARE $campaign AS Utf8;
         SELECT
             (SELECT COUNT(*) FROM sessions WHERE campaign = $campaign) AS sessions,
             (SELECT COUNT(*) FROM pages WHERE campaign = $campaign) AS pages,
@@ -74,6 +79,9 @@ def _fmt(value):
         return "NULL"
     if isinstance(value, datetime):
         return value.astimezone(timezone.utc).isoformat()
+    if isinstance(value, int) and value > 1_000_000_000_000_000:
+        # YDB Timestamp возвращается как микросекунды от epoch
+        return datetime.fromtimestamp(value / 1_000_000, tz=timezone.utc).isoformat()
     return str(value)
 
 
@@ -89,6 +97,25 @@ def _print_table(name, rows):
     print("-" * len(header_line))
     for row in rows:
         print(" | ".join(_fmt(row.get(h)).ljust(widths[h]) for h in headers))
+
+
+def _rows(result_sets):
+    rows = []
+    for result_set in result_sets:
+        columns = [column.name for column in result_set.columns]
+        for row in result_set.rows:
+            if isinstance(row, dict):
+                rows.append(dict(row))
+            else:
+                rows.append({name: getattr(row, name) for name in columns})
+    return rows
+
+
+def _execute(session, query, params):
+    prepared = session.prepare(query)
+    with session.transaction(ydb.SerializableReadWrite()) as tx:
+        result_sets = tx.execute(prepared, parameters=params, commit_tx=True)
+    return _rows(result_sets)
 
 
 def main() -> int:
@@ -110,21 +137,15 @@ def main() -> int:
     pool = ydb.SessionPool(driver)
 
     campaign_value = args.campaign
+    params = {"$campaign": campaign_value}
 
-    def execute(name):
-        query = QUERIES[name]
-        return pool.retry_operation_sync(
-            lambda tx: tx.execute(
-                query,
-                {"$campaign": ydb.TypedValue(campaign_value, ydb.PrimitiveType.Utf8)},
-                commit_tx=True,
-            )
-        )
+    def operation(session):
+        return {name: _execute(session, query, params) for name, query in QUERIES.items()}
 
     try:
+        results = pool.retry_operation_sync(operation)
         for name in QUERIES:
-            rows = execute(name)
-            _print_table(name, [dict(row) for row in rows])
+            _print_table(name, results[name])
     finally:
         pool.stop()
         driver.stop()

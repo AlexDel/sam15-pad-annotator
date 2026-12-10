@@ -3,15 +3,19 @@
 Этот файл — пошаговая инструкция для ревьюера/преподавателя: открыть UI,
 заполнить форму и убедиться, что данные сохранились в YDB.
 
-> Замените `<URL>` на реальный URL API Gateway вашего стека, а
-> `<DATABASE-PATH>` — на путь serverless YDB (выводится `deploy.py outputs`).
+> Актуальные значения для текущего pilot-стека. Если стек будет
+> пересоздан, замените URL и database path на новые.
+
+- **URL:** `https://d5du9v6ktgssoreqndtl.p8361f8z.apigw.yandexcloud.net`
+- **YDB endpoint:** `grpcs://ydb.serverless.yandexcloud.net:2135`
+- **YDB database:** `/ru-central1/b1gn4c6bll4rbhpspt5f/etnvpgef1h68kt8rr67c`
 
 ## 1. Открыть форму
 
 Откройте в браузере:
 
 ```
-https://<URL>/
+https://d5du9v6ktgssoreqndtl.p8361f8z.apigw.yandexcloud.net/
 ```
 
 Ожидаемый результат: загружается страница с пятью текстами и тремя
@@ -73,7 +77,7 @@ LIMIT 10;
 
 ```bash
 export SAM15_YDB_ENDPOINT=grpcs://ydb.serverless.yandexcloud.net:2135
-export SAM15_YDB_DATABASE=<DATABASE-PATH>
+export SAM15_YDB_DATABASE=/ru-central1/b1gn4c6bll4rbhpspt5f/etnvpgef1h68kt8rr67c
 export SAM15_YDB_IAM_TOKEN=$(yc iam create-token)
 python scripts/check_ydb.py --campaign pilot
 ```
@@ -104,7 +108,7 @@ python scripts/check_ydb.py --campaign pilot
 
 ```bash
 export SAM15_YDB_ENDPOINT=grpcs://ydb.serverless.yandexcloud.net:2135
-export SAM15_YDB_DATABASE=<DATABASE-PATH>
+export SAM15_YDB_DATABASE=/ru-central1/b1gn4c6bll4rbhpspt5f/etnvpgef1h68kt8rr67c
 export SAM15_YDB_IAM_TOKEN=$(yc iam create-token)
 python scripts/terminal.py export --campaign pilot --output data
 ```
